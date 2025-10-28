@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arasaka Security Form</title>
+<link rel="stylesheet" href="arasaka-style.css">
+</head>
+<body>
+
+  <!-- ===== BOOT SCREEN ===== -->
+  <div class="boot-screen">
+    <p>INITIALIZING ARASAKA SEC_NET V4.9...</p>
+    <p>AUTHORIZATION CHANNEL: <span>ACTIVE_</span></p>
+    <p>LOADING PERSONNEL DATABASE...</p>
+  </div>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar">
+    <a href="diving-deep.html">Home</a>
+    <a href="lists.html">Lists</a>
+    <a href="province-table.html">Provinces</a>
+    <a href="arasaka-form.html" class="active">Registration</a>
+    <a href="tech-blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- ===== LOGO ===== -->
+  <div class="logo-container">
+    <img src="Arasaka_Logo_CP2077.webp" alt="Arasaka Logo" class="logo-image">
+  </div>
+
+  <!-- ===== TERMINAL FORM ===== -->
+  <div class="terminal small">
+    <div class="terminal-header">PERSONNEL REGISTRATION</div>
+
+    <form class="arasaka-form" method="post">
+      <div class="form-group">
+        <label for="first_name">First Name</label>
+        <input type="text" id="first_name" name="first_name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="last_name">Last Name</label>
+        <input type="text" id="last_name" name="last_name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required>
+          <option value="" disabled selected>Select gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter email" required>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <form class="arasaka-search" action="https://youtu.be/1y5QkDnhcZk" method="get">
+      <div class="form-group">
+        <label for="search_name">Search Name</label>
+        <input type="text" id="search_name" name="search_name" placeholder="Enter name to search" required>
+      </div>
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="status">ARASAKA NET_SEC // CHANNEL: ACTIVE</div>
+  </div>
+</body>
+
+</html>

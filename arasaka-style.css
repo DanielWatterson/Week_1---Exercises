@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Oxanium:wght@200..800&display=swap');
+
+/* ====== BASE BODY ====== */
+body {
+  margin: 0;
+  padding: 20px;
+  background: radial-gradient(circle at 20% 20%, rgba(255,0,0,0.08) 0%, transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(255,0,0,0.08) 0%, transparent 40%),
+              #000;
+  color: #ff0000;
+  font-family: 'Oxanium', monospace;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ====== RED SCANLINE EFFECT ====== */
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,0,0,0.03) 0px,
+    rgba(255,0,0,0.03) 1px,
+    transparent 2px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ====== LOGO ====== */
+.logo-container {
+  text-align: center;
+  margin: 80px auto 50px auto;
+}
+
+.logo-image {
+  width: 550px;
+  max-width: 90%;
+  height: auto;
+  display: inline-block;
+  filter: drop-shadow(0 0 10px #ff0000) 
+          drop-shadow(0 0 20px #ff0000)
+          drop-shadow(0 0 30px #ff0000);
+  animation: logoPulse 2s infinite alternate;
+}
+
+@keyframes logoPulse {
+  0%   { filter: drop-shadow(0 0 10px #ff0000) drop-shadow(0 0 20px #ff0000) drop-shadow(0 0 30px #ff0000); }
+  50%  { filter: drop-shadow(0 0 15px #ff3300) drop-shadow(0 0 25px #ff3300) drop-shadow(0 0 40px #ff3300); }
+  100% { filter: drop-shadow(0 0 10px #ff0000) drop-shadow(0 0 20px #ff0000) drop-shadow(0 0 30px #ff0000); }
+}
+
+/* ====== HEADINGS ====== */
+h1, h2 {
+  font-family: 'Orbitron', sans-serif;
+  text-shadow: 0 0 6px #ff0000, 0 0 12px #ff0000 inset;
+}
+
+h1 {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  margin-top: 25px;
+  font-size: 22px;
+  position: relative;
+}
+
+h2::after {
+  content: "_";
+  display: inline-block;
+  margin-left: 5px;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%,50% {opacity:1;}
+  51%,100% {opacity:0;}
+}
+
+/* ====== TEXT & LINKS ====== */
+p, li {
+  color: #ff3333;
+  text-shadow: 0 0 2px #ff0000;
+}
+
+a {
+  color: #ff0000;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  text-shadow: 0 0 8px #ff0000, 0 0 16px #ff0000;
+  text-decoration: underline;
+}
+
+/* ====== CONTAINER ====== */
+.container, .content, .selector {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px 40px;
+  background: rgba(0,0,0,0.85);
+  border: 1px solid #ff0000;
+  border-radius: 8px;
+  box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000 inset;
+  transition: 0.3s all;
+}
+
+.container:hover, .content:hover {
+  box-shadow: 0 0 25px #ff0000, 0 0 50px #ff0000 inset;
+}
+
+/* ====== FORM STYLING ====== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+label {
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #ff3333;
+  margin-bottom: 5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ff0000;
+  background: #000;
+  color: #ff0000;
+  font-family: 'Oxanium', monospace;
+  border-radius: 4px;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #ff3333;
+  box-shadow: 0 0 10px #ff3333;
+}
+
+/* ====== BUTTONS ====== */
+button, .toggle-button {
+  background: #000;
+  border: 1px solid #ff0000;
+  color: #ff0000;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 10px #ff0000;
+  transition: 0.3s all;
+  animation: pulseButton 2s infinite alternate;
+}
+
+button:hover, .toggle-button:hover {
+  box-shadow: 0 0 20px #ff3300, 0 0 40px #ff3300 inset;
+  text-shadow: 0 0 10px #ff3300;
+}
+
+@keyframes pulseButton {
+  0% { box-shadow: 0 0 10px #ff0000; }
+  100% { box-shadow: 0 0 20px #ff3300; }
+}
+
+/* ====== TABLES ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border: 1px solid #ff0000;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+th {
+  background: #111;
+  color: #ff0000;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+tr:nth-child(even) {
+  background: rgba(255,0,0,0.05);
+}
+
+tr:hover {
+  background: rgba(255,0,0,0.15);
+}
+
+/* ====== TOGGLE TABLE ====== */
+.toggle-checkbox {
+  display: none;
+}
+
+.table-container {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+}
+
+.toggle-checkbox:checked ~ .table-container {
+  max-height: 600px;
+  opacity: 1;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .container, .content {
+    padding: 20px;
+    margin: 20px;
+  }
+
+  .logo-image {
+    width: 80%;
+  }
+
+  h1 { font-size: 24px; }
+  h2 { font-size: 18px; }
+
+  button, .toggle-button {
+    width: 100%;
+  }
+}
+
+/* ====== NAVIGATION BAR ====== */
+.navbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  background: rgba(0, 0, 0, 0.85);
+  border-bottom: 2px solid #ff0000;
+  box-shadow: 0 0 15px #ff0000;
+  padding: 15px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar a {
+  color: #ff0000;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  text-shadow: 0 0 6px #ff0000;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  background: rgba(255, 0, 0, 0.1);
+  box-shadow: 0 0 12px #ff0000, 0 0 24px #ff0000 inset;
+  text-shadow: 0 0 12px #ff0000, 0 0 24px #ff0000;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    gap: 15px;
+    padding: 10px;
+  }
+  .navbar a {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== TERMINAL BOOT-UP SEQUENCE ===== */
+.boot-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #ff0000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Oxanium', monospace;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-align: center;
+  z-index: 9999;
+  animation: bootFade 5s forwards;
+  overflow: hidden;
+}
+
+.boot-screen span {
+  animation: blink 1s infinite;
+}
+
+@keyframes bootFade {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Fade-in for terminal after boot */
+.terminal {
+  opacity: 0;
+  transform: scale(0.95);
+  animation: fadeInTerminal 1.5s ease-out forwards;
+  animation-delay: 4.8s;
+}
+
+@keyframes fadeInTerminal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
